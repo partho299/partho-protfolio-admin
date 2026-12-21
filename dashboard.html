@@ -1,0 +1,439 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b10">
+  <title>Dashboard — Partho Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-page">
+
+  <aside class="sidebar">
+    <a class="brand" href="dashboard.html">
+      <span class="brand-mark">P.</span>
+      <span>PARTHO<span class="muted"> / ADMIN</span></span>
+    </a>
+
+    <div class="side-label">WORKSPACE</div>
+
+    <nav>
+      <a class="nav-link active" href="#overview" data-view="overview">▦ <span>Overview</span></a>
+      <a class="nav-link" href="#projects" data-view="projects">▣ <span>Projects</span></a>
+      <a class="nav-link" href="#gallery" data-view="gallery">
+  ▧ <span>Photo Gallery</span>
+</a>
+      <a class="nav-link" href="#profile" data-view="profile">◉ <span>Profile & Skills</span></a>
+      <a class="nav-link" href="#website" data-view="website">✎ <span>Website Content</span></a>
+      <a class="nav-link" href="#messages" data-view="messages">✉ <span>Messages</span></a>
+      <a class="nav-link" href="#settings" data-view="settings">⚙ <span>Settings</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <div class="sidebar-bottom">
+
+  <div class="admin-mini">
+    <span class="avatar">P</span>
+    <span>
+      <b>Portfolio Owner</b>
+      <small id="adminEmail">Loading…</small>
+    </span>
+  </div>
+
+  <button
+    id="logoutBtn"
+    class="ghost-btn full"
+    type="button"
+  >
+    ↪ <span>Sign out</span>
+  </button>
+
+</div>
+      <button id="logoutBtn" class="ghost-btn full">↪ Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">PORTFOLIO CONTROL CENTER</div>
+        <h1 id="pageTitle">Overview</h1>
+      </div>
+      <a class="outline-btn" href="../index.html" target="_blank" rel="noopener">View portfolio ↗</a>
+    </header>
+
+    <section class="view active" id="view-overview">
+      <div class="welcome-panel">
+        <div>
+          <div class="eyebrow">YOUR CREATIVE SPACE</div>
+          <h2>Make your work visible.</h2>
+          <p>Manage the projects and information shown on your portfolio.</p>
+        </div>
+        <div class="welcome-symbol">P<span>.</span></div>
+      </div>
+
+      <div class="stat-grid">
+        <article class="stat-card">
+          <span class="stat-icon">▣</span>
+          <small>Published projects</small>
+          <strong id="projectCount">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon">✉</span>
+          <small>Messages</small>
+          <strong id="messageCount">0</strong>
+        </article>
+      </div>
+
+      <div class="section-heading">
+        <div><div class="eyebrow">CONTENT</div><h2>Quick actions</h2></div>
+      </div>
+
+      <div class="quick-grid">
+        <button class="quick-card" data-go="projects">
+          <span>＋</span><b>Add a project</b>
+          <small>Publish a new portfolio item</small>
+        </button>
+        <button class="quick-card" data-go="profile">
+          <span>◉</span><b>Update profile</b>
+          <small>Edit your intro and skills</small>
+        </button>
+        <button class="quick-card" data-go="website">
+          <span>✎</span><b>Website Content</b>
+          <small>Edit your website sections</small>
+        </button>
+        <button class="quick-card" data-go="messages">
+          <span>✉</span><b>View messages</b>
+          <small>Check visitor enquiries</small>
+        </button>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="view" id="view-projects">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">YOUR WORK</div>
+          <h2>Projects</h2>
+          <p class="muted">Add, edit or remove work from your portfolio database.</p>
+        </div>
+        <button class="primary-btn" id="addProjectBtn">＋ Add project</button>
+      </div>
+      <div id="projectList" class="project-list">
+        <div class="empty-state">Loading projects…</div>
+      </div>
+      <div class="notice">Project records are stored in Firestore. Images are uploaded to Cloudinary.</div>
+    </section>
+
+<!-- PHOTO GALLERY -->
+<section class="view" id="view-gallery">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">PERSONAL COLLECTION</div>
+      <h2>Photo Gallery</h2>
+      <p class="muted">Upload and manage your personal photos.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <form id="galleryForm">
+      <div class="field">
+        <label for="galleryImages">Choose Photos</label>
+        <input
+          type="file"
+          id="galleryImages"
+          accept="image/jpeg,image/png,image/webp"
+          multiple
+          required
+        >
+        <small class="muted">JPG, PNG, WebP · Maximum 5 MB each</small>
+      </div>
+
+      <button class="primary-btn" type="submit" id="galleryUploadBtn">
+        Upload Photos
+      </button>
+      <p id="galleryStatus" class="status"></p>
+    </form>
+  </div>
+
+  <div class="section-heading">
+    <h2>Uploaded Photos</h2>
+  </div>
+
+  <div id="galleryAdminList" class="project-list">
+    Loading photos...
+  </div>
+</section>
+
+
+    <!-- PROFILE -->
+    <section class="view" id="view-profile">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">PERSONAL BRAND</div>
+          <h2>Profile & skills</h2>
+          <p class="muted">Manage your personal profile and photo.</p>
+        </div>
+      </div>
+
+      <form id="profileForm" class="panel form-grid">
+        <div class="field wide">
+          <label for="displayName">Display name</label>
+          <input id="displayName" placeholder="Partho Chondra Mohanto">
+        </div>
+
+        <div class="field wide">
+          <label for="headline">Headline</label>
+          <input id="headline" placeholder="Graphic Designer">
+        </div>
+
+        <div class="field wide">
+          <label for="bioText">About you</label>
+          <textarea id="bioText" rows="5" placeholder="Write a short introduction…"></textarea>
+        </div>
+
+        <div class="field wide">
+          <label for="skillsText">Skills (comma separated)</label>
+          <input id="skillsText" placeholder="Graphic Design, Business Card Design">
+        </div>
+
+        <div class="field wide">
+          <label>Profile Photo</label>
+          <div class="profile-photo-preview">
+            <img id="profilePhotoPreview" src="" alt="Profile photo preview">
+          </div>
+          <input id="profilePhoto" type="file" accept="image/png,image/jpeg,image/webp">
+          <small class="muted">JPG, PNG or WebP. Maximum 5 MB.</small>
+        </div>
+
+        <div class="field wide">
+          <button class="primary-btn" type="submit">Save profile</button>
+          <span id="profileStatus" class="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- WEBSITE CONTENT -->
+    <section class="view" id="view-website">
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">WEBSITE MANAGEMENT</div>
+          <h2>Website Content</h2>
+          <p class="muted">Manage the content displayed on your main portfolio website.</p>
+        </div>
+      </div>
+
+      <!-- HERO -->
+      <form id="heroForm" class="panel form-grid">
+        <div class="field wide">
+          <div class="eyebrow">01 / HERO SECTION</div>
+          <h2>Homepage Content</h2>
+        </div>
+
+        <div class="field wide">
+          <label for="heroTitle">Main Heading</label>
+          <input id="heroTitle" placeholder="Design that makes brands feel different.">
+        </div>
+
+        <div class="field wide">
+          <label for="heroDescription">Introduction</label>
+          <textarea id="heroDescription" rows="4" placeholder="Write your introduction..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="heroEyebrow">Designer Title</label>
+          <input id="heroEyebrow" placeholder="INDEPENDENT GRAPHIC DESIGNER">
+        </div>
+
+        <div class="field">
+          <label for="heroButtonText">Button Text</label>
+          <input id="heroButtonText" placeholder="Explore my work">
+        </div>
+
+        <div class="field wide">
+          <button class="primary-btn" type="submit">Save Hero Section</button>
+          <span id="heroStatus" class="status"></span>
+        </div>
+      </form>
+
+      <!-- ABOUT -->
+      <form id="aboutForm" class="panel form-grid">
+        <div class="field wide">
+          <div class="eyebrow">02 / ABOUT SECTION</div>
+          <h2>About Content</h2>
+        </div>
+
+        <div class="field wide">
+          <label for="aboutHeading">Section Heading</label>
+          <input id="aboutHeading" placeholder="Curiosity meets craftsmanship.">
+        </div>
+
+        <div class="field wide">
+          <label for="aboutLead">Lead Paragraph</label>
+          <textarea id="aboutLead" rows="3"></textarea>
+        </div>
+
+        <div class="field wide">
+          <label for="aboutDescription">About Description</label>
+          <textarea id="aboutDescription" rows="5"></textarea>
+        </div>
+
+        <div class="field wide">
+          <button class="primary-btn" type="submit">Save About Section</button>
+          <span id="aboutStatus" class="status"></span>
+        </div>
+      </form>
+
+      <!-- CONTACT -->
+      <form id="contactContentForm" class="panel form-grid">
+        <div class="field wide">
+          <div class="eyebrow">03 / CONTACT SECTION</div>
+          <h2>Contact Content</h2>
+        </div>
+
+        <div class="field wide">
+          <label for="contactHeading">Heading</label>
+          <input id="contactHeading" placeholder="Have a good idea? Let's make it happen.">
+        </div>
+
+        <div class="field wide">
+          <label for="contactDescription">Description</label>
+          <textarea id="contactDescription" rows="3"></textarea>
+        </div>
+
+        <div class="field wide">
+          <label for="contactEmail">Contact Email</label>
+          <input id="contactEmail" type="email" placeholder="your@email.com">
+        </div>
+
+        <div class="field wide">
+          <button class="primary-btn" type="submit">Save Contact Section</button>
+          <span id="contactContentStatus" class="status"></span>
+        </div>
+      </form>
+
+      <!-- FOOTER -->
+      <form id="footerForm" class="panel form-grid">
+        <div class="field wide">
+          <div class="eyebrow">04 / FOOTER & SOCIAL LINKS</div>
+          <h2>Footer Settings</h2>
+        </div>
+
+        <div class="field">
+          <label for="footerFacebook">Facebook URL</label>
+          <input id="footerFacebook" type="url" placeholder="https://facebook.com/...">
+        </div>
+
+        <div class="field">
+          <label for="footerInstagram">Instagram URL</label>
+          <input id="footerInstagram" type="url" placeholder="https://instagram.com/...">
+        </div>
+
+        <div class="field">
+          <label for="footerFiverr">Fiverr URL</label>
+          <input id="footerFiverr" type="url" placeholder="https://fiverr.com/...">
+        </div>
+
+        <div class="field">
+          <label for="footerBehance">Behance URL</label>
+          <input id="footerBehance" type="url" placeholder="https://behance.net/...">
+        </div>
+
+        <div class="field wide">
+          <button class="primary-btn" type="submit">Save Footer</button>
+          <span id="footerStatus" class="status"></span>
+        </div>
+      </form>
+
+      <div class="notice">
+        Website content is stored in Firestore under the siteContent collection.
+      </div>
+
+    </section>
+
+    <!-- MESSAGES -->
+    <section class="view" id="view-messages">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">INBOX</div>
+          <h2>Messages</h2>
+          <p class="muted">Messages submitted by your portfolio contact form.</p>
+        </div>
+      </div>
+      <div id="messageList" class="message-list">
+        <div class="empty-state">Loading messages…</div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings">
+      <div class="section-heading">
+        <div><div class="eyebrow">CONFIGURATION</div><h2>Settings</h2></div>
+      </div>
+      <div class="panel settings-panel">
+        <h3>Firebase connection</h3>
+        <p class="muted">Your Firebase project configuration is in <code>js/firebase-config.js</code>. Never share your private account password or service-account keys.</p>
+        <p>Only authenticated admin accounts should be able to write data. Apply the Firestore and Storage rules in <code>firebase-rules/</code>.</p>
+        <a class="outline-btn" href="SETUP-BANGLA.md" target="_blank">Open setup guide ↗</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PROJECT DIALOG -->
+  <dialog id="projectDialog" class="project-dialog">
+    <form id="projectForm" class="dialog-card">
+      <div class="dialog-head">
+        <div><div class="eyebrow">PORTFOLIO CONTENT</div><h2 id="dialogTitle">Add project</h2></div>
+        <button type="button" class="icon-btn" id="closeDialog" aria-label="Close">×</button>
+      </div>
+
+      <input type="hidden" id="projectId">
+
+      <div class="field">
+        <label for="projectTitle">Project title *</label>
+        <input id="projectTitle" required maxlength="100" placeholder="e.g. Brand identity design">
+      </div>
+
+      <div class="field">
+        <label for="projectCategory">Category</label>
+        <input id="projectCategory" placeholder="Branding / Social media / Banner">
+      </div>
+
+      <div class="field">
+        <label for="projectDescription">Description</label>
+        <textarea id="projectDescription" rows="4"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="projectLink">Project URL</label>
+        <input id="projectLink" type="url" placeholder="https://…">
+      </div>
+
+      <div class="field">
+        <label for="projectImage">Cover image</label>
+        <input id="projectImage" type="file" accept="image/png,image/jpeg,image/webp">
+      </div>
+
+      <label class="check-row">
+        <input id="projectPublished" type="checkbox" checked> Publish this project
+      </label>
+
+      <p id="projectStatus" class="status"></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="outline-btn" id="cancelDialog">Cancel</button>
+        <button class="primary-btn" type="submit">Save project</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
